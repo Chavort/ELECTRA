@@ -1,0 +1,8 @@
+{
+  "name": "ELECTRA - Electrical Learning & Reference",
+  "short_name": "ELECTRA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#101010"
+}

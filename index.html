@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>ELECTRA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#101010;--panel:#202020;--panel2:#292929;--text:#f5f5f5;--muted:#aaa;--orange:#ff7900;--lime:#b7f000;--red:#f04444;--line:#383838}
+[data-theme="light"]{--bg:#f4f4f4;--panel:#fff;--panel2:#eaeaea;--text:#171717;--muted:#626262;--line:#d7d7d7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{max-width:980px;margin:auto;padding:24px 20px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.brand{font-size:28px;font-weight:850;letter-spacing:1.5px}.tag{font-size:12px;color:var(--muted)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--panel2);color:var(--text)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.primary{background:var(--orange);color:#171717;font-weight:750}.quiet{border:1px solid var(--line)}
+main{max-width:980px;margin:auto;padding:24px 20px 50px}
+h1,h2,h3{line-height:1.2}h1{font-size:22px;color:var(--orange);margin:0 0 18px}h2{font-size:20px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;text-align:left;padding:22px;min-height:145px;display:flex;flex-direction:column;gap:8px}
+.tile:hover{border-color:var(--orange)}.tile .ico{font-size:28px;color:var(--orange)}.tile strong{font-size:18px}.tile small{color:var(--muted)}
+.page{display:none}.page.active{display:block}.back{margin-bottom:20px}.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+label{display:block;margin:12px 0 6px;color:var(--muted)}select,input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.option{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0}.option input{width:auto}
+.good{color:var(--lime)}.bad{color:var(--red)}.result{padding:14px;border-radius:12px;background:var(--panel2);margin-top:14px}
+footer{max-width:980px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:12px}
+@media(max-width:560px){header{padding:18px 16px}main{padding:22px 16px}.grid{gap:10px}.tile{padding:16px;min-height:132px}.brand{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">ELECTRA</div><div class="tag">Electrical Learning &amp; Reference</div></div>
+  <button class="quiet" id="settingsTop" aria-label="Settings">⚙ <span data-i18n="settings">Settings</span></button>
+</header>
+<main>
+  <section id="home" class="page active">
+    <h1 data-i18n="mainMenu">Main Menu</h1>
+    <div class="grid">
+      <button class="tile" data-page="calculators"><span class="ico">⌗</span><strong data-i18n="calculators">Calculators</strong><small data-i18n="calcDesc">Electrical calculations</small></button>
+      <button class="tile" data-page="nec"><span class="ico">▤</span><strong>NEC Reference</strong><small data-i18n="necDesc">Code articles and tables</small></button>
+      <button class="tile" data-page="training"><span class="ico">▣</span><strong data-i18n="training">Exam Training</strong><small data-i18n="trainingDesc">Journeyman and Master</small></button>
+      <button class="tile" data-page="progress"><span class="ico">▥</span><strong data-i18n="progress">My Progress</strong><small data-i18n="progressDesc">Performance and history</small></button>
+    </div>
+  </section>
+
+  <section id="calculators" class="page">
+    <button class="back" data-page="home">← <span data-i18n="back">Back</span></button><h1 data-i18n="calculators">Calculators</h1>
+    <div class="card">
+      <h2 data-i18n="ohmTitle">Power / Current (single-phase)</h2>
+      <p class="muted" data-i18n="ohmDesc">Enter power and voltage to calculate current using I = P ÷ V.</p>
+      <div class="row"><div><label data-i18n="powerW">Power (W)</label><input id="watts" type="number" min="0" value="1440"></div><div><label data-i18n="voltageV">Voltage (V)</label><input id="volts" type="number" min="0" value="120"></div></div>
+      <button class="primary" id="calcCurrent" style="margin-top:14px" data-i18n="calculate">Calculate</button>
+      <div id="calcResult" class="result" aria-live="polite">Current: <strong>12 A</strong></div>
+    </div>
+    <p class="muted" data-i18n="calcNote">Prototype calculator only. Code-dependent sizing tools will be added and validated separately.</p>
+  </section>
+
+  <section id="nec" class="page">
+    <button class="back" data-page="home">← <span data-i18n="back">Back</span></button><h1>NEC Reference</h1>
+    <div class="card"><h2 data-i18n="necIndex">Reference index</h2><p class="muted" data-i18n="necPlaceholder">The searchable article and table index will be built here. ELECTRA will link to official NFPA access and will not reproduce the NEC text.</p><a href="https://www.nfpa.org/for-professionals/codes-and-standards/list-of-codes-and-standards/free-access" target="_blank" rel="noopener" style="color:var(--orange)">NFPA Free Access</a></div>
+  </section>
+
+  <section id="training" class="page">
+    <button class="back" data-page="home">← <span data-i18n="back">Back</span></button><h1 data-i18n="training">Exam Training</h1>
+    <div class="card">
+      <div class="row"><div><label data-i18n="exam">Exam</label><select id="exam"><option>Journeyman</option><option>Master</option></select></div><div><label data-i18n="mode">Practice mode</label><select id="mode"><option value="sequential">Sequential</option><option value="random">Random</option></select></div></div>
+      <p class="muted" data-i18n="sampleLabel">Illustrative sample question — not an official exam question.</p>
+      <h2 id="question">A 120V single-phase circuit supplies a 1,440W resistive load. What is the current?</h2>
+      <div id="answers">
+        <label class="option"><input type="radio" name="answer" value="0"> A. 10 A</label>
+        <label class="option"><input type="radio" name="answer" value="1"> B. 12 A</label>
+        <label class="option"><input type="radio" name="answer" value="2"> C. 15 A</label>
+        <label class="option"><input type="radio" name="answer" value="3"> D. 20 A</label>
+      </div>
+      <button class="primary" id="checkAnswer" data-i18n="check">Check answer</button>
+      <div id="answerResult" class="result" hidden aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="progress" class="page">
+    <button class="back" data-page="home">← <span data-i18n="back">Back</span></button><h1 data-i18n="progress">My Progress</h1>
+    <div class="card"><div class="row"><div><div class="muted" data-i18n="answered">Questions answered</div><h2 id="answeredCount">0</h2></div><div><div class="muted" data-i18n="accuracy">Accuracy</div><h2 id="accuracy">—</h2></div></div><p class="muted" data-i18n="localProgress">Progress is stored on this device.</p><div class="row"><button id="exportProgress" class="quiet" data-i18n="export">Export progress</button><button id="importButton" class="quiet" data-i18n="import">Import progress</button><input id="importFile" type="file" accept="application/json" hidden></div><p id="fileMessage" class="muted" aria-live="polite"></p></div>
+  </section>
+
+  <section id="settings" class="page">
+    <button class="back" data-page="home">← <span data-i18n="back">Back</span></button><h1 data-i18n="settings">Settings</h1>
+    <div class="card"><label data-i18n="language">Language</label><select id="language"><option value="en">English</option><option value="es">Español</option></select><label data-i18n="theme">Theme</label><select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+  </section>
+</main>
+<footer>ELECTRA prototype · Local demo data · Not an official licensing or examination product</footer>
+<script>
+const translations={
+en:{settings:"Settings",mainMenu:"Main Menu",calculators:"Calculators",calcDesc:"Electrical calculations",necDesc:"Code articles and tables",training:"Exam Training",trainingDesc:"Journeyman and Master",progress:"My Progress",progressDesc:"Performance and history",back:"Back",ohmTitle:"Power / Current (single-phase)",ohmDesc:"Enter power and voltage to calculate current using I = P ÷ V.",powerW:"Power (W)",voltageV:"Voltage (V)",calculate:"Calculate",calcNote:"Prototype calculator only. Code-dependent sizing tools will be added and validated separately.",necIndex:"Reference index",necPlaceholder:"The searchable article and table index will be built here. ELECTRA will link to official NFPA access and will not reproduce the NEC text.",exam:"Exam",mode:"Practice mode",sampleLabel:"Illustrative sample question — not an official exam question.",check:"Check answer",answered:"Questions answered",accuracy:"Accuracy",localProgress:"Progress is stored on this device.",export:"Export progress",import:"Import progress",language:"Language",theme:"Theme",correct:"Correct!",incorrect:"Incorrect",correctAnswer:"Correct answer: B. 12 A",explanation:"I = P ÷ V = 1,440 ÷ 120 = 12 A",choose:"Select an answer first.",imported:"Progress imported.",invalid:"Invalid progress file.",exported:"Progress exported."},
+es:{settings:"Configuración",mainMenu:"Menú principal",calculators:"Calculadoras",calcDesc:"Cálculos eléctricos",necDesc:"Artículos y tablas del código",training:"Preparación de exámenes",trainingDesc:"Journeyman y Master",progress:"Mi progreso",progressDesc:"Rendimiento e historial",back:"Volver",ohmTitle:"Potencia / Corriente (monofásico)",ohmDesc:"Introduce potencia y voltaje para calcular corriente usando I = P ÷ V.",powerW:"Potencia (W)",voltageV:"Voltaje (V)",calculate:"Calcular",calcNote:"Calculadora de prototipo. Las herramientas de dimensionamiento basadas en el código se añadirán y validarán por separado.",necIndex:"Índice de referencias",necPlaceholder:"Aquí se construirá el índice de artículos y tablas. ELECTRA enlazará al acceso oficial de NFPA y no reproducirá el texto del NEC.",exam:"Examen",mode:"Modo de práctica",sampleLabel:"Pregunta ilustrativa — no procede de un examen oficial.",check:"Comprobar respuesta",answered:"Preguntas respondidas",accuracy:"Precisión",localProgress:"El progreso se guarda en este dispositivo.",export:"Exportar progreso",import:"Importar progreso",language:"Idioma",theme:"Tema",correct:"¡Correcto!",incorrect:"Incorrecto",correctAnswer:"Respuesta correcta: B. 12 A",explanation:"I = P ÷ V = 1.440 ÷ 120 = 12 A",choose:"Selecciona una respuesta primero.",imported:"Progreso importado.",invalid:"Archivo de progreso no válido.",exported:"Progreso exportado."}
+};
+let settings=JSON.parse(localStorage.getItem("electra-settings")||'{"language":"en","theme":"dark"}');
+let stats=JSON.parse(localStorage.getItem("electra-progress")||'{"answered":0,"correct":0}');
+const t=k=>translations[settings.language][k]||k;
+function applySettings(){document.documentElement.lang=settings.language;document.documentElement.dataset.theme=settings.theme;document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));document.getElementById("language").value=settings.language;document.getElementById("theme").value=settings.theme;refreshProgress()}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));if(id==="progress")refreshProgress();window.scrollTo(0,0)}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.getElementById("settingsTop").addEventListener("click",()=>showPage("settings"));
+document.getElementById("language").addEventListener("change",e=>{settings.language=e.target.value;saveSettings()});
+document.getElementById("theme").addEventListener("change",e=>{settings.theme=e.target.value;saveSettings()});
+function saveSettings(){localStorage.setItem("electra-settings",JSON.stringify(settings));applySettings()}
+document.getElementById("calcCurrent").addEventListener("click",()=>{let p=Number(document.getElementById("watts").value),v=Number(document.getElementById("volts").value),out=document.getElementById("calcResult");if(p<=0||v<=0||!Number.isFinite(p/v)){out.textContent=settings.language==="es"?"Introduce valores mayores que cero.":"Enter values greater than zero.";return}out.textContent=`I = P ÷ V = ${p} ÷ ${v} = ${(p/v).toFixed(2)} A`});
+document.getElementById("checkAnswer").addEventListener("click",()=>{let chosen=document.querySelector('input[name="answer"]:checked'),out=document.getElementById("answerResult");if(!chosen){out.hidden=false;out.textContent=t("choose");return}stats.answered++;let ok=chosen.value==="1";if(ok)stats.correct++;localStorage.setItem("electra-progress",JSON.stringify(stats));out.hidden=false;out.innerHTML=`<strong class="${ok?"good":"bad"}">${t(ok?"correct":"incorrect")}</strong><p><strong>${t("correctAnswer")}</strong></p><p>${t("explanation")}</p>`;refreshProgress()});
+function refreshProgress(){document.getElementById("answeredCount").textContent=stats.answered;document.getElementById("accuracy").textContent=stats.answered?Math.round(stats.correct/stats.answered*100)+"%":"—"}
+document.getElementById("exportProgress").addEventListener("click",()=>{let data={app:"ELECTRA",version:1,exportedAt:new Date().toISOString(),settings,progress:stats};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="electra-progress.json";a.click();URL.revokeObjectURL(a.href);document.getElementById("fileMessage").textContent=t("exported")});
+document.getElementById("importButton").addEventListener("click",()=>document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change",async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(data.app!=="ELECTRA"||!data.progress||!Number.isInteger(data.progress.answered)||!Number.isInteger(data.progress.correct)||data.progress.correct>data.progress.answered)throw Error();stats=data.progress;localStorage.setItem("electra-progress",JSON.stringify(stats));refreshProgress();document.getElementById("fileMessage").textContent=t("imported")}catch{document.getElementById("fileMessage").textContent=t("invalid")}e.target.value=""});
+applySettings();
+</script>
+</body></html>
